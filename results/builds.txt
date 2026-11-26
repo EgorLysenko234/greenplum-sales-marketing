@@ -1,0 +1,197 @@
+Сборки хранилища продаж и маркетинговых кампаний
+Образ Docker: andruche/greenplum@sha256:616f234725d424ed7ad951a6f4f4cff11055d73aa767758ff7a9049ed2a968a9
+
+Проверка итогов после сборок
+SELECT current_database(), (SELECT count(*) FROM stg.orders), (SELECT count(*) FROM stg.order_items),
+ count(*), sum(orders_count), (SELECT count(*) FROM dds.fact_orders WHERE order_status='completed'),
+ sum(new_customers), (SELECT count(DISTINCT customer_id) FROM dds.fact_orders WHERE order_status='completed'),
+ sum(revenue), (SELECT sum(order_amount) FROM dds.fact_orders WHERE order_status='completed'), sum(spend)
+ FROM cdm.dm_sales_performance;
+
+database | stg_orders | stg_items | mart_rows | mart_orders | fact_completed | mart_new | fact_buyers | mart_revenue | fact_revenue | spend
+sales_marketing | 900 | 3600 | 360 | 720 | 720 | 115 | 115 | 2675901.24 | 2675901.24 | 311680.00
+sales_marketing_recheck | 900 | 3600 | 360 | 720 | 720 | 115 | 115 | 2699050.11 | 2699050.11 | 311680.00
+
+Сборка в новой базе sales_marketing
+CREATE DATABASE
+You are now connected to database "sales_marketing" as user "gpadmin".
+Building sales and marketing DWH
+BEGIN
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:90: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:92: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:94: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 120
+INSERT 0 4
+INSERT 0 12
+INSERT 0 3600
+INSERT 0 900
+TRUNCATE TABLE
+INSERT 0 120
+INSERT 0 4
+INSERT 0 12
+INSERT 0 900
+INSERT 0 3600
+TRUNCATE TABLE
+INSERT 0 360
+CREATE VIEW
+   entity    | minimum | stg_rows | dds_rows 
+-------------+---------+----------+----------
+ campaigns   |      10 |       12 |       12
+ channels    |       4 |        4 |        4
+ customers   |     100 |      120 |      120
+ order_items |    2000 |     3600 |     3600
+ orders      |     600 |      900 |      900
+(5 rows)
+
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+                        test                         | problems 
+-----------------------------------------------------+----------
+ Атрибуты кампании, бюджет, затраты, выручка и ROI   |        0
+ Атрибуция новых клиентов                            |        0
+ Витрина заполнена                                   |        0
+ Дубли дня и кампании                                |        0
+ Дубли идентификаторов в фактах                      |        0
+ Завершённые заказы по каждому дню и кампании        |        0
+ Минимум STG и перенос строк в DDS                   |        0
+ Связи заказа и даты регистрации и кампании          |        0
+ Связи позиций и сумма заказа                        |        0
+ Сохранность заказов и их ключей при переносе из STG |        0
+ Три допустимых статуса                              |        0
+(11 rows)
+
+DO
+DROP TABLE
+DROP VIEW
+COMMIT
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+DWH build complete
+
+Сборка в новой базе sales_marketing_recheck
+CREATE DATABASE
+You are now connected to database "sales_marketing_recheck" as user "gpadmin".
+Building sales and marketing DWH
+BEGIN
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:90: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:92: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+psql:/tmp/sales-project/sql/01_schema.sql:94: NOTICE:  table has parent, setting distribution columns to match parent table
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 120
+INSERT 0 4
+INSERT 0 12
+INSERT 0 3600
+INSERT 0 900
+TRUNCATE TABLE
+INSERT 0 120
+INSERT 0 4
+INSERT 0 12
+INSERT 0 900
+INSERT 0 3600
+TRUNCATE TABLE
+INSERT 0 360
+CREATE VIEW
+   entity    | minimum | stg_rows | dds_rows 
+-------------+---------+----------+----------
+ campaigns   |      10 |       12 |       12
+ channels    |       4 |        4 |        4
+ customers   |     100 |      120 |      120
+ order_items |    2000 |     3600 |     3600
+ orders      |     600 |      900 |      900
+(5 rows)
+
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+                        test                         | problems 
+-----------------------------------------------------+----------
+ Атрибуты кампании, бюджет, затраты, выручка и ROI   |        0
+ Атрибуция новых клиентов                            |        0
+ Витрина заполнена                                   |        0
+ Дубли дня и кампании                                |        0
+ Дубли идентификаторов в фактах                      |        0
+ Завершённые заказы по каждому дню и кампании        |        0
+ Минимум STG и перенос строк в DDS                   |        0
+ Связи заказа и даты регистрации и кампании          |        0
+ Связи позиций и сумма заказа                        |        0
+ Сохранность заказов и их ключей при переносе из STG |        0
+ Три допустимых статуса                              |        0
+(11 rows)
+
+DO
+DROP TABLE
+DROP VIEW
+COMMIT
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+DWH build complete

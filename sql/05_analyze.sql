@@ -1,0 +1,11 @@
+ANALYZE stg.customers;
+ANALYZE stg.channels;
+ANALYZE stg.campaigns;
+ANALYZE stg.order_items;
+ANALYZE stg.orders;
+ANALYZE dds.dim_customers;
+ANALYZE dds.dim_channels;
+ANALYZE dds.dim_campaigns;
+ANALYZE dds.fact_orders;
+ANALYZE dds.fact_order_items;
+ANALYZE cdm.dm_sales_performance;
